@@ -40,3 +40,19 @@ test("uninstall removes the hooks when run from a subfolder", () => {
     ws.cleanup();
   }
 });
+
+test("revert only reverts an id once when a range covers it too", () => {
+  const ws = makeWorkspace();
+  try {
+    ws.agentWrite("a.txt", "a\n");
+    ws.agentWrite("b.txt", "b\n");
+    ws.agentWrite("c.txt", "c\n");
+
+    const result = unwrite(ws.dir, "revert", "1..3", "2");
+
+    assert.equal(result.status, 0, result.stdout + result.stderr);
+    assert.equal(ws.exists("a.txt") || ws.exists("b.txt") || ws.exists("c.txt"), false);
+  } finally {
+    ws.cleanup();
+  }
+});

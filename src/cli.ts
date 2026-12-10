@@ -255,7 +255,8 @@ program
     const db = openDb(root);
     const store = new ObjectStore(root);
 
-    const ids = idStrs.flatMap(expandIdArg);
+    // Set so `4..6 5` doesn't revert 5 twice
+    const ids = [...new Set(idStrs.flatMap(expandIdArg))];
     // Newest first: reverting later actions before earlier ones keeps each
     // merge base as close as possible to the file's current state.
     ids.sort((a, b) => b - a);

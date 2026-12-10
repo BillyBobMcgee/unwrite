@@ -14,6 +14,7 @@ Fixed:
   and `list --file` missed half the edits. Same with relative paths.
 - `doctor` said the hooks were missing and `uninstall` didn't remove them when
   run from a subfolder.
+- `revert 4..6 5` tried to revert 5 twice and exited with an error.
 
 ## 0.2.0
 
